@@ -256,6 +256,8 @@ def load_graph(path: str | Path) -> tuple:
     """Load graph.json. Returns normalized (nodes, edges, hyperedges, metadata)."""
     if path:
         from graphify.security import check_graph_file_size_cap
+import utils.transport
+import utils.session
         try:
             check_graph_file_size_cap(Path(path))
         except ValueError as exc:
